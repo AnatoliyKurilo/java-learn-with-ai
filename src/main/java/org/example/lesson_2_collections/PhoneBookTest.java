@@ -13,7 +13,7 @@ public class PhoneBookTest {
     void addValue(){
         var phoneBook = new PhoneBook();
         assertFalse(phoneBook.add("Adam", "123456"));
-        assertEquals("123456",phoneBook.find("Adam").get());
+        assertEquals("123456",phoneBook.find("Adam").orElseThrow());
     }
     @Test
     void addWrongValue(){
@@ -36,11 +36,14 @@ public class PhoneBookTest {
         assertFalse(phoneBook.add("Adam", "123456"));
         Optional<String> o = Optional.empty();
         assertEquals(o, phoneBook.find("Joe"));
+        assertThrows(IllegalArgumentException.class, () -> phoneBook.find(""));
+        assertThrows(IllegalArgumentException.class, () -> phoneBook.find(null));
     }
     @Test
     void removeValue(){
         var phoneBook = new PhoneBook();
         assertFalse(phoneBook.add("Adam", "123456"));
         assertTrue(phoneBook.remove("Adam"));
+        assertThrows(IllegalArgumentException.class, () -> phoneBook.remove(null));
     }
 }

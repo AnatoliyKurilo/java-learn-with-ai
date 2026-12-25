@@ -6,27 +6,21 @@ import java.util.Optional;
 
 public class PhoneBook {
 
-    private Map <String,String> contacts = new HashMap<>();
+    private final Map <String,String> contacts = new HashMap<>();
 
     public boolean add(String name, String phone){
         name = requireText(name,"name");
         phone = requireText(phone, "phone");
-        boolean isExist = contacts.containsKey(name);
-        contacts.merge(name,phone,(oldValue,newValue) -> newValue);
-        return isExist;
+        return contacts.put(name,phone) != null;
     }
 
     public Optional<String> find(String name) {
-        name = name.trim();
-        if (contacts.containsKey(name)){
-            return Optional.ofNullable(contacts.get(name));
-        }else {
-            return Optional.empty();
-        }
+        name = requireText(name,"name");
+        return Optional.ofNullable(contacts.get(name));
     }
 
     public boolean remove(String name){
-        name = name.trim();
+        name = requireText(name,"name");
         String r = contacts.remove(name);
         return r != null;
     }
