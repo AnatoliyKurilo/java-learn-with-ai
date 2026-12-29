@@ -3,7 +3,6 @@ package org.example.lesson_3;
 
 import org.junit.jupiter.api.Test;
 
-import java.util.Optional;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -12,6 +11,7 @@ public class OrderServiceTest {
     void findValue(){
         var service = new OrderService();
         var order = service.find(1).orElseThrow();
+        assertEquals(1, order.id());
         assertEquals(OrderStatus.PAID, order.status());
         assertEquals("Jack", order.customer());
     }

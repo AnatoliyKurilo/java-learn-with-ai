@@ -1,7 +1,6 @@
 package org.example.lesson_2_collections;
 
 
-import org.example.lesson_1.Book;
 import org.junit.jupiter.api.Test;
 
 import java.util.Optional;
@@ -29,15 +28,23 @@ public class PhoneBookTest {
         var phoneBook = new PhoneBook();
         assertFalse(phoneBook.add("Adam", "123456"));
         assertTrue(phoneBook.add("Adam", "654321"));
+        assertEquals("654321", phoneBook.find("Adam").orElseThrow());
     }
     @Test
-    void findWrongValue(){
+    void findNullThrows(){
+        var phoneBook = new PhoneBook();
+        assertFalse(phoneBook.add("Adam", "123456"));
+        Optional<String> o = Optional.empty();
+        assertEquals(o, phoneBook.find("Joe"));
+        assertThrows(IllegalArgumentException.class, () -> phoneBook.find(null));
+    }
+    @Test
+    void findBlankThrows(){
         var phoneBook = new PhoneBook();
         assertFalse(phoneBook.add("Adam", "123456"));
         Optional<String> o = Optional.empty();
         assertEquals(o, phoneBook.find("Joe"));
         assertThrows(IllegalArgumentException.class, () -> phoneBook.find(""));
-        assertThrows(IllegalArgumentException.class, () -> phoneBook.find(null));
     }
     @Test
     void removeValue(){
@@ -45,5 +52,6 @@ public class PhoneBookTest {
         assertFalse(phoneBook.add("Adam", "123456"));
         assertTrue(phoneBook.remove("Adam"));
         assertThrows(IllegalArgumentException.class, () -> phoneBook.remove(null));
+        assertTrue(phoneBook.find("Adam").isEmpty());
     }
 }
